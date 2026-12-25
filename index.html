@@ -3,244 +3,532 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صُنّاع التميز - مجمع حنيذ التعليمي</title>
-  <meta name="description" content="مبادرة صُنّاع التميز للاستعداد للاختبارات المركزية للصف الثالث الابتدائي - مجمع حنيذ التعليمي" />
+  <title>صُنّاع التميز — مجمع حنيذ التعليمي</title>
+  <meta name="description" content="مبادرة صُنّاع التميز للاستعداد للاختبارات المركزية للصف الثالث الابتدائي في مجمع حنيذ التعليمي — مكتب تعليم النعيرية." />
+  <meta name="author" content="إعداد: هاجر الفريح | إشراف: منيرة الجري" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_SA" />
+  <meta property="og:site_name" content="مجمع حنيذ التعليمي" />
+  <meta property="og:title" content="صُنّاع التميز — الصف الثالث الابتدائي" />
+  <meta property="og:description" content="تدريبات ذكية، ألعاب تفاعلية، لوحة شرف ومراتب، وشهادة إتمام قابلة للطباعة." />
   <style>
     :root {
       --navy: #0f2544;
+      --navy-2: #1c3d6e;
       --teal: #0f766e;
       --gold: #d4a017;
-      --bg: #f8fafc;
+      --gold-light: #fef08a;
+      --bg: #f4f7fb;
       --card: #ffffff;
       --text: #0f172a;
+      --muted: #475569;
+      --ok: #15803d;
+      --err: #b91c1c;
     }
-    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
+    * { box-sizing: border-box; font-family: Tahoma, "Segoe UI", Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65; }
+
     .cover {
-      background: linear-gradient(135deg, var(--navy), #1e3a5f);
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
       color: #fff;
-      padding: 28px 18px;
+      padding: 32px 20px;
       text-align: center;
       border-bottom: 6px solid var(--gold);
     }
-    .header-lines div { line-height: 1.7; font-size: 15px; }
-    .school {
+    .header-lines div { font-size: 15px; line-height: 1.75; opacity: 0.96; }
+    .school-badge {
       display: inline-block;
-      margin-top: 10px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid var(--gold);
-      padding: 6px 18px;
+      margin-top: 12px;
+      padding: 6px 22px;
       border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      background: rgba(255, 255, 255, 0.12);
       font-weight: bold;
+      font-size: 16px;
     }
-    h1 { color: #fde68a; font-size: 38px; margin: 16px 0 6px; }
-    .subtitle { color: #99f6e4; font-size: 18px; margin-bottom: 20px; }
+    .cover h1 {
+      margin: 18px 0 8px;
+      font-size: clamp(32px, 6vw, 48px);
+      color: var(--gold-light);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+    .cover .subtitle { color: #99f6e4; font-size: 18px; margin-bottom: 22px; }
     .credits {
+      max-width: 920px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-around;
-      gap: 12px;
-      max-width: 850px;
-      margin: 18px auto 0;
+      justify-content: center;
+      gap: 14px;
+    }
+    .credit-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 22px;
       font-size: 18px;
       font-weight: bold;
+      color: #fff;
     }
-    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+
+    .container { max-width: 1020px; margin: 24px auto; padding: 0 16px 40px; }
     .card {
       background: var(--card);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 22px;
-      box-shadow: 0 8px 24px rgba(15, 37, 68, 0.08);
       margin-bottom: 20px;
+      box-shadow: 0 10px 28px rgba(15, 37, 68, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    h2 { margin: 0 0 14px; color: var(--navy); font-size: 22px; }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input[type="text"] {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 16px;
     }
     .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
       background: var(--teal);
       color: #fff;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 16px;
-      cursor: pointer;
-      font-weight: bold;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
+    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-navy { background: var(--navy); color: #fff; }
     .btn-gold { background: var(--gold); color: var(--navy); }
-    input {
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      font-size: 16px;
-      width: 100%;
-      max-width: 340px;
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
     }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .hidden { display: none; }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    th, td { border-bottom: 1px solid #e2e8f0; padding: 10px; text-align: right; }
-    th { background: #f1f5f9; }
-    .cert {
-      border: 6px double var(--gold);
-      padding: 28px;
+    .stat {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
       text-align: center;
-      background: #fffdf7;
-      border-radius: 16px;
     }
-    @media print { .no-print { display: none; } }
+    .stat .val { font-size: 24px; font-weight: bold; color: var(--teal); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .opt-btn {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .opt-btn:hover { border-color: var(--teal); background: #f0fdfa; }
+
+    .feedback { margin-top: 12px; font-weight: bold; min-height: 26px; }
+    .ok { color: var(--ok); }
+    .err { color: var(--err); }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #facc15;
+    }
+    .badge.locked { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid #e2e8f0; text-align: right; }
+    th { background: #f1f5f9; color: var(--navy); }
+    tr.me td { background: #ecfdf5; font-weight: bold; }
+
+    .cert {
+      border: 7px double var(--gold);
+      border-radius: 20px;
+      padding: 30px 22px;
+      text-align: center;
+      background: linear-gradient(180deg, #fffdf6, #ffffff);
+    }
+    .cert-title { color: var(--teal); font-size: 30px; margin: 10px 0; }
+    .cert-name { font-size: 28px; color: var(--navy); font-weight: bold; margin: 10px 0; }
+
+    .hidden { display: none; }
+    @media print { .no-print { display: none !important; } body { background: #fff; } }
   </style>
 </head>
 <body>
-  <section class="cover">
+  <header class="cover">
     <div class="header-lines">
       <div>المملكة العربية السعودية</div>
       <div>وزارة التعليم</div>
       <div>إدارة تعليم المنطقة الشرقية</div>
       <div>مكتب تعليم النعيرية</div>
     </div>
-    <div class="school">مجمع حنيذ التعليمي</div>
+    <div class="school-badge">مجمع حنيذ التعليمي</div>
     <h1>صُنّاع التميز</h1>
-    <div class="subtitle">خطوة بخطوة نحو إتقان الاختبارات — الصف الثالث الابتدائي</div>
+    <div class="subtitle">مبادرة تفاعلية للاستعداد للاختبارات المركزية — الصف الثالث الابتدائي</div>
     <div class="credits">
-      <div>إعداد المعلمة: هاجر الفريح</div>
-      <div>مديرة المدرسة: منيرة الجري</div>
+      <div class="credit-box">إعداد المعلمة: هاجر الفريح</div>
+      <div class="credit-box">مديرة المدرسة: منيرة الجري</div>
     </div>
-  </section>
+  </header>
 
   <main class="container">
-    <div class="card no-print" id="loginCard">
+    <section class="card no-print" id="loginSection">
       <h2>تسجيل اسم الطالبة لبدء التحدي</h2>
+      <p class="muted">سجّلي اسمك لحفظ نقاطك ومرتبتك في لوحة الشرف وإصدار شهادتك تلقائيًا.</p>
       <div class="row">
         <input id="studentNameInput" type="text" placeholder="اكتبي اسمك الثلاثي..." />
-        <button class="btn btn-gold" onclick="startChallenge()">ابدئي التحدي</button>
+        <button class="btn btn-gold" id="startBtn">ابدئي التحدي الآن</button>
       </div>
-    </div>
+    </section>
 
-    <div id="appArea" class="hidden">
-      <div class="card">
+    <div id="platformSection" class="hidden">
+      <section class="card">
         <div class="row" style="justify-content: space-between;">
           <div>
-            <strong>الطالبة:</strong> <span id="displayName"></span> |
-            <strong>النقاط:</strong> <span id="displayPoints">0</span>
+            <strong>مرحباً بكِ:</strong> <span id="studentNameDisplay"></span>
+            <span class="muted" id="studentCodeDisplay"></span>
           </div>
-          <div class="no-print row">
-            <button class="btn" onclick="window.print()">طباعة الشهادة / PDF</button>
-            <button class="btn btn-gold" onclick="resetStudent()">تغيير الطالبة</button>
+          <div class="row no-print">
+            <button class="btn btn-outline" id="shareBtn">نسخ رسالة المشاركة</button>
+            <button class="btn btn-navy" onclick="window.print()">طباعة الشهادة / PDF</button>
+            <button class="btn btn-gold" id="switchStudentBtn">تغيير الطالبة</button>
           </div>
         </div>
-      </div>
+        <div class="stats-grid">
+          <div class="stat"><div class="muted">النقاط</div><div class="val" id="pointsDisplay">0</div></div>
+          <div class="stat"><div class="muted">الإجابات الصحيحة</div><div class="val" id="correctDisplay">0</div></div>
+          <div class="stat"><div class="muted">المستوى</div><div class="val" id="levelDisplay">مبتدئة</div></div>
+          <div class="stat"><div class="muted">المرتبة</div><div class="val" id="rankDisplay">-</div></div>
+        </div>
+        <div class="badges" id="badgesBox"></div>
+      </section>
 
-      <div class="card no-print">
-        <h2>تدريب سريع (اختبار مركزي تجريبي)</h2>
-        <p id="qText"></p>
-        <div id="qOptions" class="row"></div>
-        <p id="qFeedback" style="font-weight:bold; color: var(--teal);"></p>
-      </div>
+      <section class="card no-print">
+        <div class="tabs">
+          <button class="tab active" data-mode="math">تحدي الرياضيات</button>
+          <button class="tab" data-mode="arabic">تحدي لغتي</button>
+          <button class="tab" data-mode="science">تحدي العلوم</button>
+          <button class="tab" data-mode="speed">سباق السرعة (30 ثانية)</button>
+        </div>
 
-      <div class="card no-print">
+        <div id="quizBox">
+          <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
+            <span class="muted" id="questionCounter">السؤال 1</span>
+            <span class="muted" id="timerDisplay"></span>
+          </div>
+          <h3 id="questionText" style="margin: 6px 0 12px; color: var(--navy);"></h3>
+          <div class="options-grid" id="optionsBox"></div>
+          <div class="feedback" id="feedbackBox"></div>
+          <div class="row" style="margin-top: 12px;">
+            <button class="btn btn-navy" id="nextQuestionBtn">السؤال التالي</button>
+            <button class="btn btn-gold hidden" id="startSpeedBtn">ابدئي سباق السرعة</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card no-print">
         <h2>لوحة الشرف والمراتب</h2>
         <table>
           <thead>
-            <tr><th>المرتبة</th><th>الاسم</th><th>النقاط</th></tr>
+            <tr>
+              <th>المرتبة</th>
+              <th>اسم الطالبة</th>
+              <th>النقاط</th>
+            </tr>
           </thead>
-          <tbody id="boardBody"></tbody>
+          <tbody id="leaderboardBody"></tbody>
         </table>
-      </div>
+      </section>
 
-      <div class="card cert">
-        <div style="font-weight:bold; color: var(--navy);">مجمع حنيذ التعليمي — مكتب تعليم النعيرية</div>
-        <h2 style="color: var(--teal); margin: 12px 0;">شهادة إتمام مبادرة صُنّاع التميز</h2>
-        <p>تُمنح هذه الشهادة للطالبة: <strong id="certName"></strong></p>
-        <p>تقديرًا لمشاركتها وتفوقها في التدريبات والتحديات برصيد: <strong id="certPoints">0</strong> نقطة</p>
-        <div class="credits" style="color: var(--navy); margin-top: 24px;">
-          <div>إعداد المعلمة: هاجر الفريح</div>
-          <div>مديرة المدرسة: منيرة الجري</div>
+      <section class="card cert">
+        <div class="muted">المملكة العربية السعودية — وزارة التعليم — مكتب تعليم النعيرية</div>
+        <div style="font-weight: bold; color: var(--navy); margin-top: 4px;">مجمع حنيذ التعليمي</div>
+        <h2 class="cert-title">شهادة إتمام مبادرة صُنّاع التميز</h2>
+        <p>تُمنح هذه الشهادة للطالبة المتألقة:</p>
+        <div class="cert-name" id="certName">—</div>
+        <p>تقديرًا لتفاعلها وإتقانها في التدريبات والمسابقات التحضيرية برصيد <strong id="certPoints">0</strong> نقطة.</p>
+        <div class="credits" style="margin-top: 26px;">
+          <div class="credit-box" style="color: var(--navy); background: #fff8e1;">إعداد المعلمة: هاجر الفريح</div>
+          <div class="credit-box" style="color: var(--navy); background: #fff8e1;">مديرة المدرسة: منيرة الجري</div>
         </div>
-      </div>
+      </section>
     </div>
   </main>
 
   <script>
-    const baseBoard = [
-      { name: "سارة القحطاني", points: 120 },
-      { name: "لمى الدوسري", points: 95 },
-      { name: "نورة الخالدي", points: 70 }
+    const SHARE_URL = "https://hajarhussain1989-cyber.github.io/sonaa-tamayuz/";
+    const STORAGE_KEY = "sonaa_tamayuz_v1";
+
+    const BANK = {
+      math: [
+        { q: "ما ناتج ضرب 7 × 8 ؟", opts: ["54", "56", "64", "48"], ans: 1 },
+        { q: "أي كسر يمثل النصف؟", opts: ["1/4", "2/3", "1/2", "3/5"], ans: 2 },
+        { q: "ما محيط مربع طول ضلعه 5 سم؟", opts: ["10 سم", "15 سم", "20 سم", "25 سم"], ans: 2 },
+        { q: "العدد 4,820 يُقرأ:", opts: ["أربعة آلاف وثمانمئة وعشرون", "أربعة آلاف ومئتان وثمانون", "ثمانية آلاف وأربعمئة", "أربعون ألفًا"], ans: 0 }
+      ],
+      arabic: [
+        { q: "مرادف كلمة (المثابرة) هو:", opts: ["التردد", "الاستمرار والاجتهاد", "الكسل", "النسيان"], ans: 1 },
+        { q: "ضد كلمة (التفوق) هو:", opts: ["النجاح", "التأخر", "التميز", "الإبداع"], ans: 1 },
+        { q: "الجملة الفعلية تبدأ بـ:", opts: ["اسم", "فعل", "حرف", "صفة"], ans: 1 },
+        { q: "الهمزة في كلمة (سؤال) كُتبت على:", opts: ["الألف", "الواو", "الياء", "السطر"], ans: 1 }
+      ],
+      science: [
+        { q: "أي مما يلي يُعدّ من حالات المادة؟", opts: ["الظل", "السائلة", "الصدى", "الحرارة"], ans: 1 },
+        { q: "العضو المسؤول عن ضخ الدم في الجسم هو:", opts: ["الرئة", "المعدة", "القلب", "الدماغ"], ans: 2 },
+        { q: "تحتاج النباتات لصنع غذائها إلى:", opts: ["الظلام فقط", "ضوء الشمس والماء والهواء", "الرمل فقط", "الملح"], ans: 1 },
+        { q: "يجذب المغناطيس الأجسام المصنوعة من:", opts: ["الخشب", "البلاستيك", "الحديد", "الزجاج"], ans: 2 }
+      ]
+    };
+
+    const BASE_BOARD = [
+      { name: "سارة القحطاني", points: 150 },
+      { name: "لمى الدوسري", points: 125 },
+      { name: "نورة الخالدي", points: 100 },
+      { name: "جود السبيعي", points: 75 }
     ];
-    const questions = [
-      { q: "ما ناتج ضرب 6 × 7 ؟", opts: ["36", "42", "48"], ans: 1 },
-      { q: "الكلمة المرادفة لكلمة (المثابرة) هي:", opts: ["الكسل", "الاستمرار", "التردد"], ans: 1 },
-      { q: "أي مما يلي يُعدّ من حالات المادة؟", opts: ["الظل", "السائلة", "الصوت"], ans: 1 }
-    ];
+
+    let state = loadState();
+    let currentMode = "math";
     let qIndex = 0;
+    let answeredCurrent = false;
+    let speedTimer = null;
+    let speedSeconds = 0;
 
-    function getState() {
-      return JSON.parse(localStorage.getItem("sonaa_state") || '{"name":"","points":0}');
-    }
-    function setState(st) {
-      localStorage.setItem("sonaa_state", JSON.stringify(st));
-    }
-
-    function startChallenge() {
-      const name = document.getElementById("studentNameInput").value.trim();
-      if (!name) return alert("يرجى كتابة اسم الطالبة أولًا.");
-      const st = getState();
-      st.name = name;
-      setState(st);
-      render();
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (raw && raw.name) return raw;
+      } catch (e) {}
+      return { name: "", code: "", points: 0, correct: 0 };
     }
 
-    function resetStudent() {
-      localStorage.removeItem("sonaa_state");
-      location.reload();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function makeCode(name) {
+      const h = Math.abs([...name].reduce((a, c) => a * 31 + c.charCodeAt(0), 7)) % 9000 + 1000;
+      return "ST-" + h;
+    }
+
+    function getQuestionsForMode() {
+      if (currentMode === "speed") {
+        return [...BANK.math, ...BANK.arabic, ...BANK.science];
+      }
+      return BANK[currentMode] || BANK.math;
+    }
+
+    function getLevel(pts) {
+      if (pts >= 200) return "بطلة التميز";
+      if (pts >= 120) return "مبدعة";
+      if (pts >= 50) return "مثابرة";
+      return "مبتدئة";
+    }
+
+    function renderBadges() {
+      const defs = [
+        { title: "بداية واثقة", ok: state.points >= 25 },
+        { title: "صانعة الإتقان", ok: state.correct >= 4 },
+        { title: "نجمة المراتب", ok: state.points >= 125 },
+        { title: "سفيرة الاختبارات", ok: state.points >= 200 }
+      ];
+      document.getElementById("badgesBox").innerHTML = defs
+        .map(d => `<span class="badge ${d.ok ? "" : "locked"}">${d.ok ? "★ " : "🔒 "}${d.title}</span>`)
+        .join("");
+    }
+
+    function renderLeaderboard() {
+      const merged = BASE_BOARD.map(x => ({ ...x, me: false }));
+      if (state.name) merged.push({ name: state.name, points: state.points, me: true });
+      merged.sort((a, b) => b.points - a.points);
+
+      const myRank = merged.findIndex(x => x.me) + 1;
+      document.getElementById("rankDisplay").textContent = myRank ? `#${myRank}` : "-";
+
+      document.getElementById("leaderboardBody").innerHTML = merged
+        .map((row, i) => `
+          <tr class="${row.me ? "me" : ""}">
+            <td>${i + 1}</td>
+            <td>${row.name}${row.me ? " (أنتِ)" : ""}</td>
+            <td>${row.points}</td>
+          </tr>
+        `)
+        .join("");
     }
 
     function renderQuestion() {
-      const item = questions[qIndex % questions.length];
-      document.getElementById("qText").textContent = item.q;
-      const box = document.getElementById("qOptions");
+      const list = getQuestionsForMode();
+      const item = list[qIndex % list.length];
+      answeredCurrent = false;
+
+      document.getElementById("questionCounter").textContent = `السؤال ${(qIndex % list.length) + 1} من ${list.length}`;
+      document.getElementById("questionText").textContent = item.q;
+      document.getElementById("feedbackBox").textContent = "";
+      document.getElementById("feedbackBox").className = "feedback";
+
+      const box = document.getElementById("optionsBox");
       box.innerHTML = "";
-      item.opts.forEach((opt, i) => {
-        const b = document.createElement("button");
-        b.className = "btn";
-        b.textContent = opt;
-        b.onclick = () => {
-          const st = getState();
-          const fb = document.getElementById("qFeedback");
-          if (i === item.ans) {
-            st.points += 25;
-            setState(st);
-            fb.textContent = "أحسنتِ! إجابة صحيحة (+25 نقطة)";
-          } else {
-            fb.textContent = "محاولة جيدة، جرّبي السؤال التالي!";
-          }
-          qIndex++;
-          render();
-        };
-        box.appendChild(b);
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(idx, item.ans);
+        box.appendChild(btn);
       });
+
+      document.getElementById("startSpeedBtn").classList.toggle("hidden", currentMode !== "speed" || speedTimer !== null);
     }
 
-    function renderBoard(st) {
-      const list = [...baseBoard];
-      if (st.name) list.push({ name: st.name + " (أنتِ)", points: st.points });
-      list.sort((a, b) => b.points - a.points);
-      const tbody = document.getElementById("boardBody");
-      tbody.innerHTML = list.map((row, idx) =>
-        `<tr><td>${idx + 1}</td><td>${row.name}</td><td>${row.points}</td></tr>`
-      ).join("");
+    function checkAnswer(chosen, correctAns) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const fb = document.getElementById("feedbackBox");
+      const bonus = currentMode === "speed" ? 30 : 25;
+
+      if (chosen === correctAns) {
+        state.points += bonus;
+        state.correct += 1;
+        saveState();
+        fb.textContent = `أحسنتِ! إجابة صحيحة (+${bonus} نقطة)`;
+        fb.className = "feedback ok";
+      } else {
+        fb.textContent = "محاولة موفقة، اضغطي «السؤال التالي» للاستمرار.";
+        fb.className = "feedback err";
+      }
+      renderSummary();
     }
 
-    function render() {
-      const st = getState();
-      if (!st.name) return;
-      document.getElementById("loginCard").classList.add("hidden");
-      document.getElementById("appArea").classList.remove("hidden");
-      document.getElementById("displayName").textContent = st.name;
-      document.getElementById("displayPoints").textContent = st.points;
-      document.getElementById("certName").textContent = st.name;
-      document.getElementById("certPoints").textContent = st.points;
+    function startSpeedRace() {
+      if (speedTimer) return;
+      speedSeconds = 30;
+      qIndex = 0;
       renderQuestion();
-      renderBoard(st);
+      const timerEl = document.getElementById("timerDisplay");
+      timerEl.textContent = `الوقت المتبقي: ${speedSeconds} ث`;
+
+      speedTimer = setInterval(() => {
+        speedSeconds--;
+        timerEl.textContent = `الوقت المتبقي: ${speedSeconds} ث`;
+        if (speedSeconds <= 0) {
+          clearInterval(speedTimer);
+          speedTimer = null;
+          timerEl.textContent = "انتهى السباق!";
+          document.getElementById("startSpeedBtn").classList.remove("hidden");
+        }
+      }, 1000);
     }
 
-    render();
+    function renderSummary() {
+      document.getElementById("studentNameDisplay").textContent = state.name;
+      document.getElementById("studentCodeDisplay").textContent = ` (${state.code})`;
+      document.getElementById("pointsDisplay").textContent = state.points;
+      document.getElementById("correctDisplay").textContent = state.correct;
+      document.getElementById("levelDisplay").textContent = getLevel(state.points);
+      document.getElementById("certName").textContent = state.name;
+      document.getElementById("certPoints").textContent = state.points;
+      renderBadges();
+      renderLeaderboard();
+    }
+
+    function initApp() {
+      if (!state.name) {
+        document.getElementById("loginSection").classList.remove("hidden");
+        document.getElementById("platformSection").classList.add("hidden");
+        return;
+      }
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("platformSection").classList.remove("hidden");
+      renderSummary();
+      renderQuestion();
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      const name = document.getElementById("studentNameInput").value.trim();
+      if (!name) return alert("يرجى كتابة اسم الطالبة أولًا.");
+      state = { name, code: makeCode(name), points: 0, correct: 0 };
+      saveState();
+      initApp();
+    };
+
+    document.getElementById("switchStudentBtn").onclick = () => {
+      if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
+      localStorage.removeItem(STORAGE_KEY);
+      state = { name: "", code: "", points: 0, correct: 0 };
+      document.getElementById("studentNameInput").value = "";
+      initApp();
+    };
+
+    document.getElementById("nextQuestionBtn").onclick = () => {
+      qIndex++;
+      renderQuestion();
+    };
+
+    document.getElementById("startSpeedBtn").onclick = startSpeedRace;
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentMode = tab.dataset.mode;
+        qIndex = 0;
+        if (currentMode !== "speed" && speedTimer) {
+          clearInterval(speedTimer);
+          speedTimer = null;
+          document.getElementById("timerDisplay").textContent = "";
+        }
+        renderQuestion();
+      };
+    });
+
+    document.getElementById("shareBtn").onclick = async () => {
+      const msg =
+        "مبادرة «صُنّاع التميز» (الصف الثالث الابتدائي – مجمع حنيذ التعليمي) 🎯\n" +
+        "تدريبات، ألعاب، مراتب تنافسية، وشهادة إتمام:\n" +
+        SHARE_URL + "\n" +
+        "إشراف: أ. منيرة الجري | إعداد: أ. هاجر الفريح";
+      try {
+        await navigator.clipboard.writeText(msg);
+        alert("تم نسخ رسالة المشاركة مع الرابط.");
+      } catch (e) {
+        prompt("انسخي الرسالة التالية:", msg);
+      }
+    };
+
+    initApp();
   </script>
 </body>
 </html>
