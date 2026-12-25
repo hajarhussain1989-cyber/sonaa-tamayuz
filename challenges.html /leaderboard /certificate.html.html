@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صُنّاع التميز — مجمع حنيذ التعليمي</title>
+  <style>
+    body { margin:0; font-family:Tahoma,Arial,sans-serif; background:#f4f7fb; color:#0f172a; }
+    .hero { background:#0f2544; color:#fff; text-align:center; padding:32px 18px; border-bottom:5px solid #d4a017; }
+    .hero h1 { color:#fef08a; margin:8px 0; }
+    .wrap { max-width:780px; margin:24px auto; padding:0 16px; }
+    .card { background:#fff; border-radius:16px; padding:22px; box-shadow:0 8px 24px rgba(15,37,68,.08); }
+    input { width:100%; padding:12px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:16px; margin:10px 0; }
+    .btn { display:inline-block; background:#0f766e; color:#fff; text-decoration:none; border:none; padding:12px 18px; border-radius:10px; font-weight:bold; cursor:pointer; }
+    .nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .nav a { background:#e2e8f0; color:#0f2544; text-decoration:none; padding:10px 14px; border-radius:10px; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div>وزارة التعليم — مكتب تعليم النعيرية — مجمع حنيذ التعليمي</div>
+    <h1>صُنّاع التميز</h1>
+    <div>إعداد: هاجر الفريح | إشراف: منيرة الجري</div>
+  </header>
+  <main class="wrap">
+    <div class="card">
+      <h2>تسجيل الطالبة</h2>
+      <input id="nameInput" type="text" placeholder="اكتبي اسمك الثلاثي..." />
+      <button class="btn" onclick="goChallenges()">دخول التحديات</button>
+      <div class="nav">
+        <a href="challenges.html">صفحة التحديات</a>
+        <a href="leaderboard.html">لوحة الشرف</a>
+        <a href="certificate.html">شهادة الإتمام</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    const KEY = "sonaa_tamayuz_v1";
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved?.name) document.getElementById("nameInput").value = saved.name;
+    function goChallenges() {
+      const name = document.getElementById("nameInput").value.trim();
+      if (!name) return alert("اكتبي اسم الطالبة أولًا.");
+      const prev = JSON.parse(localStorage.getItem(KEY) || "{}");
+      localStorage.setItem(KEY, JSON.stringify({ name, points: prev.points || 0, correct: prev.correct || 0 }));
+      location.href = "challenges.html";
+    }
+  </script>
+</body>
+</html>
