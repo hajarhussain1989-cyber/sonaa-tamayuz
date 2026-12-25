@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صُنّاع التميز - مجمع حنيذ التعليمي</title>
+  <meta name="description" content="مبادرة صُنّاع التميز للاستعداد للاختبارات المركزية للصف الثالث الابتدائي - مجمع حنيذ التعليمي" />
+  <style>
+    :root {
+      --navy: #0f2544;
+      --teal: #0f766e;
+      --gold: #d4a017;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+    }
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .cover {
+      background: linear-gradient(135deg, var(--navy), #1e3a5f);
+      color: #fff;
+      padding: 28px 18px;
+      text-align: center;
+      border-bottom: 6px solid var(--gold);
+    }
+    .header-lines div { line-height: 1.7; font-size: 15px; }
+    .school {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid var(--gold);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+    h1 { color: #fde68a; font-size: 38px; margin: 16px 0 6px; }
+    .subtitle { color: #99f6e4; font-size: 18px; margin-bottom: 20px; }
+    .credits {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 12px;
+      max-width: 850px;
+      margin: 18px auto 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 37, 68, 0.08);
+      margin-bottom: 20px;
+    }
+    .btn {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    input {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 16px;
+      width: 100%;
+      max-width: 340px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .hidden { display: none; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 10px; text-align: right; }
+    th { background: #f1f5f9; }
+    .cert {
+      border: 6px double var(--gold);
+      padding: 28px;
+      text-align: center;
+      background: #fffdf7;
+      border-radius: 16px;
+    }
+    @media print { .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="header-lines">
+      <div>المملكة العربية السعودية</div>
+      <div>وزارة التعليم</div>
+      <div>إدارة تعليم المنطقة الشرقية</div>
+      <div>مكتب تعليم النعيرية</div>
+    </div>
+    <div class="school">مجمع حنيذ التعليمي</div>
+    <h1>صُنّاع التميز</h1>
+    <div class="subtitle">خطوة بخطوة نحو إتقان الاختبارات — الصف الثالث الابتدائي</div>
+    <div class="credits">
+      <div>إعداد المعلمة: هاجر الفريح</div>
+      <div>مديرة المدرسة: منيرة الجري</div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="card no-print" id="loginCard">
+      <h2>تسجيل اسم الطالبة لبدء التحدي</h2>
+      <div class="row">
+        <input id="studentNameInput" type="text" placeholder="اكتبي اسمك الثلاثي..." />
+        <button class="btn btn-gold" onclick="startChallenge()">ابدئي التحدي</button>
+      </div>
+    </div>
+
+    <div id="appArea" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <div>
+            <strong>الطالبة:</strong> <span id="displayName"></span> |
+            <strong>النقاط:</strong> <span id="displayPoints">0</span>
+          </div>
+          <div class="no-print row">
+            <button class="btn" onclick="window.print()">طباعة الشهادة / PDF</button>
+            <button class="btn btn-gold" onclick="resetStudent()">تغيير الطالبة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h2>تدريب سريع (اختبار مركزي تجريبي)</h2>
+        <p id="qText"></p>
+        <div id="qOptions" class="row"></div>
+        <p id="qFeedback" style="font-weight:bold; color: var(--teal);"></p>
+      </div>
+
+      <div class="card no-print">
+        <h2>لوحة الشرف والمراتب</h2>
+        <table>
+          <thead>
+            <tr><th>المرتبة</th><th>الاسم</th><th>النقاط</th></tr>
+          </thead>
+          <tbody id="boardBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card cert">
+        <div style="font-weight:bold; color: var(--navy);">مجمع حنيذ التعليمي — مكتب تعليم النعيرية</div>
+        <h2 style="color: var(--teal); margin: 12px 0;">شهادة إتمام مبادرة صُنّاع التميز</h2>
+        <p>تُمنح هذه الشهادة للطالبة: <strong id="certName"></strong></p>
+        <p>تقديرًا لمشاركتها وتفوقها في التدريبات والتحديات برصيد: <strong id="certPoints">0</strong> نقطة</p>
+        <div class="credits" style="color: var(--navy); margin-top: 24px;">
+          <div>إعداد المعلمة: هاجر الفريح</div>
+          <div>مديرة المدرسة: منيرة الجري</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const baseBoard = [
+      { name: "سارة القحطاني", points: 120 },
+      { name: "لمى الدوسري", points: 95 },
+      { name: "نورة الخالدي", points: 70 }
+    ];
+    const questions = [
+      { q: "ما ناتج ضرب 6 × 7 ؟", opts: ["36", "42", "48"], ans: 1 },
+      { q: "الكلمة المرادفة لكلمة (المثابرة) هي:", opts: ["الكسل", "الاستمرار", "التردد"], ans: 1 },
+      { q: "أي مما يلي يُعدّ من حالات المادة؟", opts: ["الظل", "السائلة", "الصوت"], ans: 1 }
+    ];
+    let qIndex = 0;
+
+    function getState() {
+      return JSON.parse(localStorage.getItem("sonaa_state") || '{"name":"","points":0}');
+    }
+    function setState(st) {
+      localStorage.setItem("sonaa_state", JSON.stringify(st));
+    }
+
+    function startChallenge() {
+      const name = document.getElementById("studentNameInput").value.trim();
+      if (!name) return alert("يرجى كتابة اسم الطالبة أولًا.");
+      const st = getState();
+      st.name = name;
+      setState(st);
+      render();
+    }
+
+    function resetStudent() {
+      localStorage.removeItem("sonaa_state");
+      location.reload();
+    }
+
+    function renderQuestion() {
+      const item = questions[qIndex % questions.length];
+      document.getElementById("qText").textContent = item.q;
+      const box = document.getElementById("qOptions");
+      box.innerHTML = "";
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.textContent = opt;
+        b.onclick = () => {
+          const st = getState();
+          const fb = document.getElementById("qFeedback");
+          if (i === item.ans) {
+            st.points += 25;
+            setState(st);
+            fb.textContent = "أحسنتِ! إجابة صحيحة (+25 نقطة)";
+          } else {
+            fb.textContent = "محاولة جيدة، جرّبي السؤال التالي!";
+          }
+          qIndex++;
+          render();
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function renderBoard(st) {
+      const list = [...baseBoard];
+      if (st.name) list.push({ name: st.name + " (أنتِ)", points: st.points });
+      list.sort((a, b) => b.points - a.points);
+      const tbody = document.getElementById("boardBody");
+      tbody.innerHTML = list.map((row, idx) =>
+        `<tr><td>${idx + 1}</td><td>${row.name}</td><td>${row.points}</td></tr>`
+      ).join("");
+    }
+
+    function render() {
+      const st = getState();
+      if (!st.name) return;
+      document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("appArea").classList.remove("hidden");
+      document.getElementById("displayName").textContent = st.name;
+      document.getElementById("displayPoints").textContent = st.points;
+      document.getElementById("certName").textContent = st.name;
+      document.getElementById("certPoints").textContent = st.points;
+      renderQuestion();
+      renderBoard(st);
+    }
+
+    render();
+  </script>
+</body>
+</html>
